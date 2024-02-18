@@ -601,3 +601,11 @@ def start_nodes_docker(self):
             )
             raise e
 ```
+When the docker compose network is up, each participants service starts running `/fedstellar/fedstellar/node_start.py`
+
+# node_start
+`main` in node_start.py will be executed. `main` will setup configuration of a paricular participant and `node.run()`.
+
+
+
+
