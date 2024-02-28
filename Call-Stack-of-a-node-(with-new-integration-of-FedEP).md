@@ -1,4 +1,4 @@
-This is the call Stack of a node (**_ the new integration of FedEP \*_**)
+This is the call Stack of a node (*: the new integration of FedEP)
 
 ```
 node_start.py
