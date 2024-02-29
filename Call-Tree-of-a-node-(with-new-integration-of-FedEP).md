@@ -28,6 +28,40 @@ node_start.py
                                 |--  self.learner.set_epochs(epochs)
                                 |--  self.learner.create_trainer()
                                 |--  self.__train_step()
+                                      |--  self.__train_set = self.get_neighbors(only_direct=False)
+                                      (if is AGGREGATOR:)
+                                            |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
+                                            |--  self.__evaluate()
+                                            |--  self.__train()
+                                            |--  models_added = self.aggregator.add_model(...)
+                                            |--  self._neighbors.broadcast_msg(
+                                                      self._neighbors.build_msg(
+                                                               LearningNodeMessages.MODELS_AGGREGATED, models_added
+                                                      )
+                                                 )
+                                      (elif is SERVER:)
+                                            |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
+                                            |--  self.__evaluate()
+                                            |--  models_added = self.aggregator.add_model(...)
+                                            |--  self._neighbors.broadcast_msg(
+                                                      self._neighbors.build_msg(
+                                                               LearningNodeMessages.MODELS_AGGREGATED, models_added
+                                                      )
+                                                 )
+                                      (elif is TRAINER:)
+                                            |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
+                                            |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)
+                                            |--  self.__evaluate()
+                                            |--  self.__train()
+                                            |--  models_added = self.aggregator.add_model(...,local=true)
+                                            |--  self._neighbors.broadcast_msg(
+                                                      self._neighbors.build_msg(
+                                                               LearningNodeMessages.MODELS_AGGREGATED, models_added
+                                                      )
+                                                 )
+                                      (elif is IDLE:)
+                                            |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
+                                            |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)
                     |--  learning_thread.start()
         |-- node.grpc_wait()
               |-- self.__server.wait_for_termination()
