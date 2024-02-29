@@ -64,8 +64,9 @@ node_start.py
                                             |--  self.__gossip_model_aggregation()
                                       (elif is IDLE:)
                                             |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
-                                            |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)
+                                            |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)-> self.__waiting_aggregated_model=true
                                       |--  self.__wait_aggregated_model()
+                                            |--  params = self.aggregator.wait_and_get_aggregation()
                                       |--  self.__gossip_model_aggregation()
                     |--  learning_thread.start()
         |-- node.grpc_wait()
