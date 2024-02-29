@@ -39,6 +39,7 @@ node_start.py
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
                                                       )
                                                  )
+                                            |--  self.__gossip_model_aggregation()
                                       (elif is SERVER:)
                                             |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
                                             |--  self.__evaluate()
@@ -48,6 +49,7 @@ node_start.py
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
                                                       )
                                                  )
+                                            |--  self.__gossip_model_aggregation()
                                       (elif is TRAINER:)
                                             |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
                                             |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)
@@ -59,9 +61,12 @@ node_start.py
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
                                                       )
                                                  )
+                                            |--  self.__gossip_model_aggregation()
                                       (elif is IDLE:)
                                             |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
                                             |--  self.aggregator.set_waiting_aggregated_model(self.__train_set)
+                                      |--  self.__wait_aggregated_model()
+                                      |--  self.__gossip_model_aggregation()
                     |--  learning_thread.start()
         |-- node.grpc_wait()
               |-- self.__server.wait_for_termination()
