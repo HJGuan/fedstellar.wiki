@@ -34,6 +34,7 @@ node_start.py
                                             |--  self.__evaluate()
                                             |--  self.__train()
                                             |--  models_added = self.aggregator.add_model(...)
+                                                                  |--self.aggregator.get_aggregated_models
                                             |--  self._neighbors.broadcast_msg(
                                                       self._neighbors.build_msg(
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
@@ -44,6 +45,7 @@ node_start.py
                                             |--  self.aggregator.set_nodes_to_aggregate(self.__train_set)
                                             |--  self.__evaluate()
                                             |--  models_added = self.aggregator.add_model(...)
+                                                                  |--self.aggregator.get_aggregated_models
                                             |--  self._neighbors.broadcast_msg(
                                                       self._neighbors.build_msg(
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
@@ -56,6 +58,7 @@ node_start.py
                                             |--  self.__evaluate()
                                             |--  self.__train()
                                             |--  models_added = self.aggregator.add_model(...,local=true)
+                                                                  |--self.aggregator.get_aggregated_models
                                             |--  self._neighbors.broadcast_msg(
                                                       self._neighbors.build_msg(
                                                                LearningNodeMessages.MODELS_AGGREGATED, models_added
